@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">长宁地震预警数据与正式测定结果对照</title>
+  <desc id="desc">2026 年 8 月 24 日四川长宁地震，部分手机收到第三方系统首报 7.7 级，正式测定震级为 4.7 级，震源深度 5 公里。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="warning" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="measured" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#020617" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" rx="36" fill="url(#background)"/>
+  <circle cx="1080" cy="92" r="170" fill="#334155" opacity="0.22"/>
+  <circle cx="115" cy="625" r="210" fill="#0f766e" opacity="0.12"/>
+
+  <text x="72" y="88" fill="#f8fafc" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">8 月 24 日长宁地震</text>
+  <text x="72" y="130" fill="#94a3b8" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="22">08 时 26 分 · 四川宜宾市长宁县</text>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="184" width="494" height="310" rx="28" fill="#fff7ed"/>
+    <rect x="634" y="184" width="494" height="310" rx="28" fill="#eff6ff"/>
+  </g>
+
+  <rect x="104" y="216" width="128" height="38" rx="19" fill="url(#warning)"/>
+  <text x="168" y="242" text-anchor="middle" fill="#ffffff" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">手机首报</text>
+  <text x="104" y="370" fill="#9a3412" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="112" font-weight="800">7.7</text>
+  <text x="104" y="430" fill="#7c2d12" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="650">第三方自建系统推送</text>
+  <text x="104" y="465" fill="#9a3412" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19">并非正式测定震级</text>
+
+  <rect x="666" y="216" width="128" height="38" rx="19" fill="url(#measured)"/>
+  <text x="730" y="242" text-anchor="middle" fill="#ffffff" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">正式测定</text>
+  <text x="666" y="370" fill="#1e40af" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="112" font-weight="800">4.7</text>
+  <text x="666" y="430" fill="#1e3a8a" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="650">震源深度 5 公里</text>
+  <text x="666" y="465" fill="#1d4ed8" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19">中国地震台网正式测定</text>
+
+  <path d="M572 339h56" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <path d="m613 325 15 14-15 14" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="600" y="563" text-anchor="middle" fill="#e2e8f0" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="650">预警数值与正式测定结果要分开看</text>
+  <text x="600" y="611" text-anchor="middle" fill="#94a3b8" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="18">数据依据 中国地震台网与中国地震局 2026 年 8 月 24 日至 26 日通报</text>
+</svg>
