@@ -297,6 +297,15 @@ export const links: Link[] = [
     feed: "https://www.fallrain.cn/?feed=rss2"
   },
   {
+    name: "Qzone",
+    href: "https://www.liyaqi.com/",
+    logo: "https://www.liyaqi.com/logo.png",
+    cachedLogo: "/images/friends/fallrain.webp",
+    description: "一个记录生活的小空间",
+    verified: true,
+    feed: "https://www.liyaqi.com/rss.xml"
+  },
+  {
     name: "十年之约",
     href: "https://www.foreverblog.cn/",
     logo: "https://www.foreverblog.cn/favicon.ico",
