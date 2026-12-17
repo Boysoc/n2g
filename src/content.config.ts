@@ -32,6 +32,13 @@ const posts = defineCollection({
       categories: z.array(z.string()).default([]),
       tags: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
+      scene: z.string().optional(),
+      motion: z.string().optional(),
+      interaction: z.string().optional(),
+      sceneImage: z.string().optional(),
+      soundtrack: z.string().optional(),
+      trackName: z.string().optional(),
+      tempo: z.number().min(48).max(122).optional(),
       draft: z.boolean().default(false),
     }),
 });

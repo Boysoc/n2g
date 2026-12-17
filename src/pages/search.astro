@@ -27,12 +27,12 @@ import { SITE } from '../data/site';
         输入关键词开始搜索
       </div>
       <ul class="search-results" id="search-results"></ul>
-      <noscript><p class="search-noscript">搜索需要启用 JavaScript；你也可以前往<a href="/archives/">归档页</a>浏览全部文章。</p></noscript>
+      <noscript><p class="search-noscript">搜索需要启用 JavaScript。你也可以前往<a href="/archives/">归档页</a>浏览全部文章。</p></noscript>
     </div>
   </section>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (() => {
     const input = document.querySelector('#search-page-input');
     const resultsElement = document.querySelector('#search-results');
@@ -127,7 +127,7 @@ import { SITE } from '../data/site';
       const url = new URL(window.location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim());
       else url.searchParams.delete('q');
-      history.replaceState({}, '', url);
+      history.replaceState(history.state, '', url);
     };
 
     input.addEventListener('input', () => {
@@ -142,6 +142,7 @@ import { SITE } from '../data/site';
 
     const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
     input.value = initialQuery;
+    if (!initialQuery) input.focus({preventScroll:true});
     void renderResults(initialQuery);
   })();
 </script>

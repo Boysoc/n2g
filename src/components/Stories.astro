@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import {records} from '../data/records';
+import {album} from '../data/album';
+import {cleanExcerpt} from '../utils/posts';
+const tracks=await album();
+const latest=tracks.map((_,i)=>i).filter(i=>tracks[i].path.startsWith('/posts/')).slice(0,3);
+const classic=records.map(r=>tracks.findIndex(t=>t.slug===r.slug)).filter(i=>i>=0);
+const panes=Array.from(new Set([...latest,...classic]));
+const shelves=classic.length&&classic.join()!==latest.join()?[latest,classic]:[latest];
+const lines:Record<string,string[]>={
+ 'changning-earthquake-warning':['虚惊一场的','7.7级地震'],
+ 'unplanned-birthday':['我原本没打算','过这个生日']
+};
+const words:Record<string,string[]>={
+ 'changning-earthquake-warning':['刚睡下不久，手机突然响起地震预警。','我穿反了衣服，从五楼一路冲到院子里。'],
+ 'unplanned-birthday':['原本只想临时换个城市走走，','最后却和一群朋友喝到凌晨。']
+};
+const shelfNames=[latest.some(i=>tracks[i].featured)?'置顶与新作':'最新','经典'];
+---
+{latest.length>0 && <section id="story" data-gallery={JSON.stringify(tracks)} data-effect={tracks[0].effect} data-gesture={tracks[0].gesture} data-seed={tracks[0].seed} data-bpm={tracks[0].bpm} aria-label="随笔唱片" aria-roledescription="画册">
+ <div class="panorama" aria-hidden="true">
+  {panes.map(i=>{
+    const r=tracks[i];
+    return <picture class:list={['painting',r.scene,{'is-current':i===0,landscape:!r.portrait}]} data-panel={i}>
+      {r.portrait&&<source media="(max-aspect-ratio: 4/5)" srcset={r.portrait}/>}
+      <img src={r.art} fetchpriority={i===0?'high':'low'} alt="" decoding={i===0?'sync':'async'} style={'filter:hue-rotate('+r.hue+'deg)'} />
+    </picture>
+  })}
+  <picture class="painting roaming" data-panel="-1"><source media="(max-aspect-ratio: 4/5)"/><img alt=""/></picture>
+ </div>
+ <canvas id="light" aria-hidden="true"></canvas>
+ <div class="verses" aria-live="polite" aria-atomic="true">
+  {panes.map(i=>{
+    const r=tracks[i],v=records.find(x=>x.slug===r.slug);
+    const split=lines[r.slug]||v?.lines;
+    const hand=split?.join('')===r.title?split:undefined;
+    const quote=words[r.slug]||v?.quote;
+    return <article class:list={['verse',r.scene,{'is-current':i===0,'fresh':!v,'auto-line':!hand,'long-line':r.title.length>13}]} data-panel={i} inert={i!==0}>
+      <div class="byline"><span class="accent"><Icon name="star" size={14}/><i></i></span>{v?.section||r.category}<span class="divisor"></span><time datetime={r.date.replaceAll('.','-')}>{r.date}</time></div>
+      <h1 aria-label={r.title}><a href={r.path}>{hand?hand.map(line=><span>{line}</span>):r.title}</a><span class="seal" aria-hidden="true">川</span></h1>
+      {r.quote&&<p>{quote?quote.map(line=><span>{line}</span>):cleanExcerpt(r.quote,46)}</p>}
+      <a class="read-btn" href={r.path} aria-label={'阅读全文，'+r.title}><Icon name="book" size={19}/>阅读全文</a>
+    </article>
+  })}
+  <article class="verse roaming" data-panel="-1" inert>
+    <div class="byline"><span class="accent"><Icon name="star" size={14}/><i></i></span><span class="roam-label"></span><span class="divisor"></span><time></time></div>
+    <h1><a href="/"></a></h1><p></p>
+    <a class="read-btn" href="/"><Icon name="book" size={19}/>阅读全文</a>
+  </article>
+ </div>
+ <a class="continue" href="#journal"><span>最新文章</span><Icon name="down" size={21}/></a>
+ <div class="shelves">
+  {shelves.length>1&&<div class="shelf-select" role="group" aria-label="选一组唱片">{shelfNames.map((name,i)=><button type="button" data-shelf={i} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>}
+  {shelves.map((set,k)=><div class="prints" data-rack={k} hidden={k!==0} role="group" aria-label="切换插画和配乐">
+    {set.map(i=>{
+      const r=tracks[i],v=records.find(x=>x.slug===r.slug);
+      return <button type="button" data-scene={i} aria-pressed={i===0?'true':'false'} aria-label={'切换到'+(v?.scene||r.sceneName)+'，'+r.title}>
+        <span class="print"><img width="258" height="183" alt="" src={r.thumb}/></span>
+        <span class="caption">{r.song}</span>
+      </button>
+    })}
+  </div>)}
+ </div>
+ <div class="wish-hint" aria-hidden="true"><Icon name="star" size={14}/><span></span></div>
+ <button type="button" id="resume" data-scenery aria-label="退出赏景" title="退出赏景"><Icon name="collapse"/></button>
+</section>}

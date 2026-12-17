@@ -4,6 +4,10 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
 import { SITE } from '../../data/site';
+import { scoreFor } from '../../data/album';
+import Backdrop from '../../components/Backdrop.astro';
+import Listen from '../../components/Listen.astro';
+import Icon from '../../components/Icon.astro';
 import {
   formatPostDate,
   getPostPath,
@@ -35,7 +39,16 @@ const { post, olderPost, newerPost } = Astro.props;
 const { Content } = await render(post);
 const publishedTime = post.data.pubDate.toISOString();
 const { description, heroImage, heroImageAlt } = getPostPresentation(post);
+const score=scoreFor(post);
+const minutes=Math.max(1,Math.round((post.body||'').replace(/\s/g,'').length/380));
 const heroImageUrl = typeof heroImage === 'string' ? heroImage : heroImage?.src;
+// A local Astro image is fingerprinted at build time. Keep its original placement in Markdown.
+const heroFile = heroImageUrl?.split('/').pop()?.split(/[?#]/)[0]||'';
+const inArticle = [...(post.body||'').matchAll(/(?:!\[[^\]]*\]\(\s*<?|<img\b[^>]*?\bsrc=["'])([^)"'<>\s?#]+)/gi)]
+  .some(([,src])=>{
+    const file=src.split('/').pop()||'';
+    return typeof heroImage==='string' ? src===heroImageUrl : !!file&&heroFile.startsWith(file.replace(/\.[^.]+$/,'')+'.');
+  });
 ---
 
 <BaseLayout
@@ -43,52 +56,50 @@ const heroImageUrl = typeof heroImage === 'string' ? heroImage : heroImage?.src;
   description={description}
   pageType="post"
   publishedTime={publishedTime}
-  heroImage={heroImageUrl}
+  heroImage={heroImageUrl||score.art}
   heroImageAlt={heroImageAlt}
 >
   <div slot="before-header" class="progress-container" aria-hidden="true">
     <div class="progress-bar" id="scroll-progress"></div>
   </div>
 
-  {heroImage && (
-    <figure class="post-hero">
-      {typeof heroImage === 'string' ? (
-        <img
-          src={heroImage}
-          alt={heroImageAlt}
-          width={post.data.heroImageWidth}
-          height={post.data.heroImageHeight}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-      ) : (
-        <Image
-          src={heroImage}
-          alt={heroImageAlt}
-          widths={[640, 960, 1280]}
-          sizes="100vw"
-          layout="full-width"
-          quality={82}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-      )}
-    </figure>
-  )}
-
-  <div class:list={['post-surface', { 'has-hero': Boolean(heroImage) }]}>
-    <header class="post-header">
-      <time class="post-date" datetime={publishedTime}>{formatPostDate(post.data.pubDate)}</time>
-      <h1 class="post-title" transition:name={`post-title-${post.id}`}>{post.data.title}</h1>
+  <section slot="after-header" class="portal essay" data-track={score.slug} aria-labelledby="cover-title">
+    <Backdrop score={score}/>
+    <header class="cover-word">
+      <div class="byline"><span class="accent"><Icon name="star" size={14}/><i></i></span>{score.category}<span class="divisor"></span><time datetime={publishedTime}>{score.date}</time></div>
+      <h1 id="cover-title" class:list={[{'long-title':post.data.title.length>12,'extra-long':post.data.title.length>20}]} transition:name={'post-title-'+post.id}>{post.data.title}</h1>
+      <div class="cover-actions">
+        <button type="button" class="paper-action" data-cinema><Icon name="book" size={19}/>沉浸阅读</button>
+        <Listen {score}/>
+      </div>
     </header>
-
+    <a class="continue" href="#reading"><span>正文</span><Icon name="down" size={20}/></a>
+  </section>
+  <div class="post-surface" id="reading">
+    <header class="reading-tools">
+      <time datetime={publishedTime}>{formatPostDate(post.data.pubDate)}</time>
+      <span>约 {minutes} 分钟</span>
+      <a class="to-discussion" href="#comments" aria-label="跳到评论" title="跳到评论"><Icon name="pen" size={17}/><span>留言</span></a>
+      <button type="button" data-face aria-label="切换正文字体">宋</button>
+      <button type="button" data-cinema title="沉浸阅读" aria-label="进入沉浸阅读"><Icon name="expand" size={18}/></button>
+      <button type="button" data-type aria-label="放大正文字号" aria-pressed="false" title="切换正文字号"><Icon name="type" size={20}/></button>
+    </header>
+    <div class="film-tools" hidden>
+      <button data-rolling type="button"><Icon name="play" size={15}/><Icon name="pause" size={15}/><span>自动滚动</span></button>
+      <button data-speed type="button" title="切换滚动速度">1×</button>
+      <button type="button" data-face aria-label="切换正文字体">宋</button>
+      <button data-type type="button" aria-label="放大正文字号"><Icon name="type" size={19}/></button>
+      <button data-cinema type="button"><Icon name="close" size={16}/>退出</button>
+    </div>
+    <h2 class="cinema-title">{post.data.title}</h2>
+    {heroImage && !inArticle && heroImageUrl!==score.art && (typeof heroImage==='string'?
+      <img class="original-photo" src={heroImage} alt={heroImageAlt} loading="lazy"/>:
+      <Image class="original-photo" src={heroImage} alt={heroImageAlt} widths={[640,960,1280]} sizes="(max-width:800px) 90vw,736px" loading="lazy"/>)}
     <article id="article" class="post-content">
       <Content />
     </article>
 
-    <Comments />
+
 
     {(olderPost || newerPost) && (
       <nav class="related-post" aria-label="相邻文章">
@@ -110,6 +121,7 @@ const heroImageUrl = typeof heroImage === 'string' ? heroImage : heroImage?.src;
         </div>
       </nav>
     )}
+    <Comments />
   </div>
 </BaseLayout>
 
@@ -453,7 +465,7 @@ const heroImageUrl = typeof heroImage === 'string' ? heroImage : heroImage?.src;
         wrapper.className = 'code-block-wrapper';
         button.className = 'copy-code';
         button.type = 'button';
-        button.textContent = 'Copy';
+        button.textContent = '复制';
         button.setAttribute('aria-label', '复制代码');
 
         codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
@@ -463,11 +475,11 @@ const heroImageUrl = typeof heroImage === 'string' ? heroImage : heroImage?.src;
           const code = codeBlock.querySelector('code')?.textContent ?? '';
           try {
             await navigator.clipboard.writeText(code);
-            button.textContent = 'Copied';
+            button.textContent = '已复制';
           } catch {
-            button.textContent = 'Failed';
+            button.textContent = '复制失败';
           }
-          window.setTimeout(() => { button.textContent = 'Copy'; }, 700);
+          window.setTimeout(() => { button.textContent = '复制'; }, 700);
         });
       });
     };

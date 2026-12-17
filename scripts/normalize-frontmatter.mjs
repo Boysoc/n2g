@@ -29,6 +29,7 @@ const knownFields = new Set([
   'heroImageWidth',
   'heroImageHeight',
   'ogImage',
+  'scene', 'sceneImage', 'motion', 'interaction', 'soundtrack', 'trackName', 'tempo',
 ]);
 
 function splitDocument(source, filePath) {
@@ -160,6 +161,11 @@ function renderFrontmatter(data, rawFrontmatter) {
   if (typeof data.ogImage === 'string' && data.ogImage.trim()) {
     lines.push('', `ogImage: ${quote(data.ogImage.trim())}`);
   }
+
+  for (const key of ['scene','sceneImage','motion','interaction','soundtrack','trackName']) {
+    if (typeof data[key] === 'string' && data[key].trim()) lines.push(key + ': ' + quote(data[key].trim()));
+  }
+  if (data.tempo !== undefined) lines.push('tempo: ' + Number(data.tempo));
 
   lines.push('---');
   return lines.join('\n');

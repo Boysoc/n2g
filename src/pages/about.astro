@@ -2,21 +2,62 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Comments from '../components/Comments.astro';
 import { SITE } from '../data/site';
+import {album} from '../data/album';
+import Icon from '../components/Icon.astro';
+import Backdrop from '../components/Backdrop.astro';
+import Listen from '../components/Listen.astro';
+const score=(await album()).find(x=>x.slug==='_about')!;
+const notes=[
+ ['窗外','嘉陵江在转弯','我答不上来自己有多喜欢这座城，却一直相信，这里会给我一些意料之外的惊喜。','读《江风替我说了》','/posts/riverside/'],
+ ['咖啡','三分钟热度','什么都想学一点。HTML 和 CSS 还记得些，英文单词忘得更快。想出门的时候，一个人也可以。','读《一次独自的出发》','/posts/solo-trip/'],
+ ['手记','从 2005 年写起','从 ASP、PHP 到 Typecho，再到现在的 Astro。最早那个域名已经不属于我了，N2G.CN 还在。','去时光车站','/archives/'],
+ ['橘猫','夜里还有谁醒着','天快亮的时候，我还在翻旧文，想起老朋友，偶尔看一场球。','读《又通宵了》','/posts/youtongxiaole/'],
+ ['相片','藏在网上的名字','足球小子、未来哥、小铁匠、星城之恋、狮子座的维尼……那些网名，都是我。','去看我的邻居','/links/']
+];
+const points=[[52,34],[43,68],[61,78],[66,43],[76,27]];
 ---
 
 <BaseLayout title={`关于 | ${SITE.title}`} description={`关于 ${SITE.author}：${SITE.description}`} pageType="about">
+  <section slot="after-header" id="study" class="portal study" data-track={score.slug} aria-label="我的书房">
+    <Backdrop {score}/>
+    <div class="study-title">
+      <div class="byline"><span class="accent"><Icon name="star" size={14}/><i></i></span>关于 Xio<span class="divisor"></span>自 2005 年</div>
+      <h1 class="brush">我的书房</h1>
+      <p>点亮书桌上的光点，翻翻我的旧事。</p>
+      <Listen {score}/>
+    </div>
+    <div class="objects">
+     {notes.map(([label],i)=><button type="button" data-object={i} class="hotspot" style={'left:'+points[i][0]+'%;top:'+points[i][1]+'%'}><i></i><span>{label}</span></button>)}
+     <button type="button" class="hotspot lamp" data-lamp aria-pressed="false" style="left:87%;top:31%"><i></i><span>关灯</span></button>
+     <button type="button" class="hotspot groove" data-play-story="_about" aria-label="书桌唱片机" style="left:87%;top:65%"><i></i><span>播放</span></button>
+    </div>
+    <div class="desk-modes">
+     <button data-rain type="button" aria-pressed="true"><Icon name="rain" size={18}/>窗雨</button>
+     <button data-lamp type="button" aria-pressed="false"><Icon name="sun" size={18}/><span>关灯</span></button>
+    </div>
+    <a class="continue" href="#about"><span>读自述</span><Icon name="down" size={20}/></a>
+    <dialog id="notepaper" aria-labelledby="note-heading">
+      <button type="button" data-fold aria-label="合上手记"><Icon name="close"/></button>
+      <div class="note-inside">
+        <span class="note-date">N2G.CN <i>✦</i> 随手记</span>
+        <h2 id="note-heading"></h2><p></p>
+        <div><a href="/archives/"></a><em>Xio’s</em></div>
+      </div>
+      <div class="note-nav">{notes.map(([label,title,copy,cta,href],i)=><button type="button" data-object={i} data-title={title} data-note={copy} data-cta={cta} data-href={href}>{label}</button>)}</div>
+    </dialog>
+  </section>
   <section id="about" class="page about-page post-surface">
     <header class="about-header">
       <p class="page-kicker">About</p>
-      <h1 class="post-title">关于</h1>
+      <h2 class="post-title">关于 Xio</h2><button type="button" data-face aria-label="切换正文字体">宋</button>
     </header>
     <div class="post-content">
-      <p>80后，狮子座，蜀国人。“Xio”是我名字前几个字母，觉得够简单，便一直用作站名。早年用过“足球小子”“未来哥”“小铁匠”“星城之恋”“狮子座的维尼”这些网名混迹网络，始终对那些奇奇怪怪的东西抱有好奇。</p>
-      <p>现定居一座三线城市，做着普通的工作。什么都喜欢涉及一点，但只有三分钟热度。略懂 HTML 和 CSS。喜欢看电影，偏爱火锅，也喜欢和朋友小酌几杯。K 歌基本跑调，不影响自己开心。偶尔一个人说走就走地去旅行，总觉得自己还没那么老。</p>
-      <p>这个博客始于 2005 年，从 ASP 到 PHP 辗转了好几套程序，如今已经换成 Astro。托管在 GitHub Pages 上，会在思绪饱满的时候随便写点，没什么规律，现在可能会频繁点，我表达意思，AI帮我润色，所以内容常常跳脱。最早那个域名已经不再属于我，旧数据也躺在硬盘。现在的 <a href={SITE.url}>N2G.CN</a>，算是博客的延续。</p>
+      <p>80后，狮子座，蜀国人。“Xio”是我姓氏拼音的前三个字母，觉得够简单，便一直用作站名。早年用过“足球小子”“未来哥”“小铁匠”“星城之恋”“狮子座的维尼”这些网名混迹网络，始终对那些奇奇怪怪的东西抱有好奇。</p>
+      <p>现定居一座三线城市，做着普通的工作。什么都喜欢涉及一点，但只有三分钟热度。略懂 HTML 和 CSS。喜欢看电影，爱吃醉虾、醋溜白菜和巧克力，也喜欢和朋友小酌几杯。K 歌基本跑调，不影响自己开心。偶尔一个人说走就走地去旅行，总觉得自己还没那么老。</p>
+      <p>这个博客始于 2005 年，从 ASP 到 PHP 辗转了好几套程序，如今已经换成 Astro。托管在 GitHub Pages 上，会在思绪饱满的时候随便写点，没什么规律。有时我表达意思，AI 帮我润色，写的内容常常跳脱。最早那个域名已经不再属于我，旧数据也躺在硬盘。现在的 <a href={SITE.url}>N2G.CN</a>，算是博客的延续。</p>
       <p>你问我有多喜欢这座城市，我说不上来——至今没有觉得它多美好，却又隐隐相信它总会给我一些意料之外的惊喜。毕竟这里是蜀地。</p>
       <p>同学们大多结了婚、生了孩子，身边的朋友各有各的圈子。圈子越来越窄，偶尔把自己藏在网络里，打打酱油，发发表情，算是在说：我还活着。</p>
-      <p>如果你想认识我，那一定是我们的缘分。 </p>
+      <p>如果你想认识我，那一定是我们的缘分。</p>
     </div>
     <Comments />
   </section>

@@ -1,0 +1,13 @@
+---
+import type {Score} from '../data/album';
+interface Props {score:Score; alt?:string}
+const {score:s,alt=''}=Astro.props;
+---
+<div class="painting-stage" data-effect={s.effect} data-gesture={s.gesture} data-seed={s.seed} data-bpm={s.bpm} data-art={s.scene} style={'--tint:'+s.hue+'deg'} aria-hidden="true">
+  <picture>
+    {s.portrait && <source media="(max-aspect-ratio: 4/5)" srcset={s.portrait} />}
+    <img class="land-image" alt={alt} decoding="sync" fetchpriority="high" src={s.art} />
+  </picture>
+  <div class="mist"></div>
+  <canvas class="weather"></canvas>
+</div>

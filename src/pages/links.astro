@@ -3,6 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Comments from '../components/Comments.astro';
 import { links as friendLinks } from '../data/friends';
 import { SITE } from '../data/site';
+import Icon from '../components/Icon.astro';
+import Backdrop from '../components/Backdrop.astro';
+import Listen from '../components/Listen.astro';
+import {album} from '../data/album';
+const score=(await album()).find(x=>x.slug==='_friends')!;
 
 const links = friendLinks.map((friend) => {
   const url = new URL(friend.href);
@@ -31,6 +36,8 @@ const moreGroups = [
   { id: 'old-links', title: '旧日链接', kicker: 'Archive', links: inactiveLinks },
 ].filter((group) => group.links.length > 0);
 const moreLinkCount = moreGroups.reduce((count, group) => count + group.links.length, 0);
+const sky=[...verifiedLinks,...otherLinks,...organizationLinks].filter(x=>!x.inactive);
+const dots=[[9,43],[25,14],[42,36],[63,9],[85,32],[74,67],[48,82],[22,75]];
 const siteLogoUrl = new URL('/logo.webp', SITE.url).href;
 const siteRssUrl = new URL('/rss.xml', SITE.url).href;
 ---
@@ -40,12 +47,37 @@ const siteRssUrl = new URL('/rss.xml', SITE.url).href;
   description={`${SITE.title} 的友情链接与独立博客邻居。`}
   pageType="friends"
 >
-  <section class="page friends-page">
+  <section slot="after-header" id="sky" class="portal sky" data-track={score.slug} aria-label="友链星图">
+    <Backdrop {score}/>
+    <div class="sky-copy">
+      <div class="byline"><span class="accent"><Icon name="star" size={16}/><i></i></span>友情链接<span class="divisor"></span>{sky.length} 颗星</div>
+      <h1 class="brush">人间灯火</h1>
+      <p>点一颗星，去朋友家坐坐。</p>
+      <Listen {score}/>
+    </div>
+    {sky.length>0 && <>
+      <div class="sky-web" role="group" aria-label="博客星座">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline vector-effect="non-scaling-stroke" points={dots.map(p=>p.join(',')).join(' ')}/></svg>
+        {sky.map((friend,i)=>
+        <button type="button" hidden={i>=dots.length} data-friend={i} data-address={friend.href} data-info={friend.description||friend.host} data-domain={friend.host} data-mark={friend.mark} data-logo={friend.cachedLogo} class="starpoint" style={'left:'+dots[i%dots.length][0]+'%;top:'+dots[i%dots.length][1]+'%;--phase:-'+(i%8*.45)+'s'} aria-pressed={i===0?'true':'false'}>
+          <i><Icon name="star" size={23}/></i><span>{friend.name}</span>
+        </button>)}
+      </div>
+      <div class="star-letter" aria-live="polite">
+        <div class="star-person"><span class="mini-portrait">{sky[0].mark}</span><div><strong>{sky[0].name}</strong><small>{sky[0].host}</small></div></div>
+        <p>{sky[0].description||sky[0].host}</p>
+        <a class="visit" href={sky[0].href} target="_blank" rel="noopener noreferrer"><Icon name="globe" size={17}/>去串门</a>
+      </div>
+      <div class="sky-turn"><button type="button" data-newsky><Icon name="spark" size={18}/>换一片星空</button><button type="button" data-lucky><Icon name="shuffle" size={18}/>随机遇见</button></div>
+    </>}
+    <a class="continue" href="#address-book"><span>通讯录</span><Icon name="down" size={20}/></a>
+  </section>
+  <section class="page friends-page" id="address-book">
     <header class="friends-header">
       <p class="page-kicker">Blogroll</p>
-      <h1 class="post-title">友情链接</h1>
-      <p class="friends-intro">互联网上的有趣灵魂，与他们为邻。</p>
-      <p class="friends-total">当前收录 <span>{activeLinkCount}</span> 个有效站点</p>
+      <h2 class="post-title">友邻通讯录</h2>
+      <label class="directory-find"><Icon name="search" size={19}/><input type="search" placeholder="搜索名字、域名或简介" aria-label="搜索友链" /></label>
+      <p class="friends-total"><span role="status">收录 {activeLinkCount} 个站点，另存 {inactiveLinks.length} 个旧址</span></p>
     </header>
 
     <section class="friends-list-section" aria-labelledby="friends-list-title">
@@ -202,8 +234,10 @@ const siteRssUrl = new URL('/rss.xml', SITE.url).href;
   initFriendLogos();
   document.addEventListener('astro:page-load', initFriendLogos);
 
-  const copyBtn = document.getElementById('exchange-copy-btn');
-  copyBtn?.addEventListener('click', async () => {
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const copyBtn = event.target.closest('#exchange-copy-btn');
+    if (!copyBtn) return;
     const card = document.getElementById('exchange-card');
     if (!card) return;
     const rows = card.querySelectorAll('.exchange-row');
@@ -220,6 +254,11 @@ const siteRssUrl = new URL('/rss.xml', SITE.url).href;
         span.textContent = '已复制';
         setTimeout(() => { span.textContent = orig; }, 2000);
       }
-    } catch (e) {}
+    } catch {
+      const body = card.querySelector('.exchange-card-info');
+      if (body) window.getSelection()?.selectAllChildren(body);
+      const span = copyBtn.querySelector('span');
+      if (span) span.textContent = '请手动复制';
+    }
   });
 </script>

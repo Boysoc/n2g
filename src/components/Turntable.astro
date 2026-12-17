@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import {album} from '../data/album';
+const records=await album();
+---
+<aside id="turntable" transition:persist="turntable" aria-label="随笔唱片机">
+  <audio id="music" preload="none" src={records[0].audio}></audio>
+  <div class="player-body">
+    <button class="lp" type="button" data-sound="record" aria-label={"播放"+records[0].song} title="点击唱片播放">
+      <span class="grooves">
+        <span class="record-label"></span>
+      </span>
+      <span class="lp-click"><Icon name="play" size={26}/><Icon name="pause" size={26}/></span>
+    </button>
+    <div class="player-copy">
+      <div class="song-line">
+        <button data-sound="panel" aria-haspopup="true" aria-controls="sleeve" title="查看曲目" type="button">
+          <span class="song-name">{records[0].song}</span>
+          <span class="pulse" aria-hidden="true">{[7,13,9,16,11,6].map((v,i)=><i style={'height:'+v+'px;animation-delay:-'+(i*.24)+'s;'}></i>)}</span>
+        </button>
+      </div>
+      <div class="buttons">
+        <button type="button" data-sound="prev" aria-label="上一首"><Icon name="prev" size={19}/></button>
+        <button type="button" data-sound="toggle" aria-label="播放"><Icon name="play" size={23}/><Icon name="pause" size={23}/></button>
+        <button type="button" data-sound="next" aria-label="下一首"><Icon name="next" size={19}/></button>
+        <button type="button" data-sound="shuffle" aria-label="随机漫游" title="随机漫游"><Icon name="shuffle" size={19}/></button>
+        <button type="button" data-sound="panel" aria-label="打开播放列表" aria-expanded="false" aria-controls="sleeve"><Icon name="list" size={21}/></button>
+      </div>
+    </div>
+  </div>
+  <section id="sleeve" hidden aria-label="唱片列表">
+    <header><span><Icon name="disc" size={19}/>随笔唱片</span><button type="button" data-sound="close" aria-label="关闭播放列表"><Icon name="close" size={19}/></button></header>
+    <div class="deck-top"><button data-sound="prev" aria-label="前一首"><Icon name="prev" size={17}/></button><button data-sound="toggle" class="quick-play" aria-label="播放"><Icon name="play" size={19}/><Icon name="pause" size={19}/></button><button data-sound="next" aria-label="后一首"><Icon name="next" size={17}/></button><a id="current-essay" href={records[0].path}>阅读此篇</a></div>
+    <div class="pick-filter"><Icon name="search" size={16}/><input type="search" id="pick" placeholder={'搜索 '+records.length+' 首配乐和文章'} aria-label="搜索配乐和文章"/></div>
+    <ol>{records.map((r,i)=><li>
+      <button type="button" data-song={i} data-art={r.thumb} data-audio={r.audio} data-slug={r.slug} data-title={r.song} data-path={r.path} data-duration={r.duration} aria-label={'播放'+r.song} aria-pressed="false">
+        <img width="50" height="45" loading="lazy" src={r.thumb} alt=""/>
+        <span>{r.song}<small>{r.title}</small></span><Icon name="play" size={18}/><Icon name="pause" size={18}/>
+      </button></li>)}</ol>
+    <p hidden id="empty-track">没找到这首曲子</p>
+    <div class="seek-row">
+      <span id="elapsed">0:00</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" id="seek" /><span id="total">1:22</span>
+    </div>
+    <div class="volume-row">
+      <button data-sound="mute" type="button" aria-label="静音"><Icon name="volume" size={19}/><Icon name="muted" size={19}/></button>
+      <input type="range" min="0" max="100" step="1" aria-label="音量" value="66" id="volume" />
+      <button type="button" data-sound="loop" aria-label="切换循环方式">列表循环</button>
+    </div>
+    <button class="follow-song" type="button" data-sound="follow" aria-pressed="true">随文章切换配乐</button>
+    <span class="audio-msg" role="status"></span>
+  </section>
+</aside>

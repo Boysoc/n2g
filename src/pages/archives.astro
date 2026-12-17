@@ -1,50 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
 import { getPostPath, getPublishedPosts } from '../utils/posts';
-
+import { SITE } from '../data/site';
+import { album,scoreFor } from '../data/album';
+import Icon from '../components/Icon.astro';
+import Backdrop from '../components/Backdrop.astro';
+import Listen from '../components/Listen.astro';
 const posts = await getPublishedPosts();
-
-// 按年份分组
-const yearMap: Record<string, typeof posts> = {};
-for (const post of posts) {
-  const year = post.data.pubDate.getFullYear().toString();
-  if (!yearMap[year]) yearMap[year] = [];
-  yearMap[year].push(post);
-}
-const years = Object.keys(yearMap).sort((a, b) => Number(b) - Number(a));
-
-function formatArchiveDate(date: Date) {
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${m}.${d}`;
-}
+const score=(await album()).find(x=>x.slug==='_archive')!;
+const groups=[...new Set(posts.map(p=>p.data.pubDate.getUTCFullYear()))].map(year=>({
+ year,items:posts.filter(p=>p.data.pubDate.getUTCFullYear()===year)
+}));
+const first=groups[0];
+const date=(d:Date)=>d.toISOString().slice(5,10).replace('-','.');
 ---
-
-<BaseLayout title={`归档 | ${SITE.title}`} description={`按年份浏览 ${SITE.title} 发布的全部文章。`} pageType="archive">
-  <section class="page archive-page">
-    <header class="archive-header">
-      <p class="page-kicker">Archive</p>
-      <h1 class="post-title">归档</h1>
-    </header>
-    <div class="archive-content">
-      {years.map((year) => (
-        <div class="year-section">
-          <div class="year-heading">
-            <h2 class="year-title">{year}</h2>
-          </div>
-          <ol class="posts-list">
-            {yearMap[year].map((post) => (
-              <li class="posts-list-item">
-                <time class="posts-list-meta" datetime={post.data.pubDate.toISOString()}>
-                  {formatArchiveDate(post.data.pubDate)}
-                </time>
-                <a class="posts-list-name" href={getPostPath(post)}>{post.data.title}</a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+<BaseLayout title={'文章归档 | '+SITE.title} pageType="archive" description="搭一班车，回到写下这些文字的那一年。">
+ <section slot="after-header" id="station" class="portal station" data-track={score.slug} aria-label="时光车站">
+  <Backdrop {score}/>
+  <div class="station-copy">
+   <div class="byline"><Icon name="train" size={20}/>文章归档<span class="divisor"></span>{groups.at(-1)?.year} — {first?.year} · {posts.length} 篇</div>
+   <h1 class="brush">时光车站</h1>
+   <Listen {score}/>
+  </div>
+  {first&&<section class="ticket" aria-live="polite" aria-label="选中文章">
+    <a class="ticket-main" href={getPostPath(first.items[0])}>
+      <div><b>{first.year}</b><span class="dashes"><Icon name="train" size={17}/></span><time>{date(first.items[0].data.pubDate)}</time></div>
+      <strong>{first.items[0].data.title}</strong>
+      <small>凭此票入站<i></i><span>1 / {first.items.length}</span></small>
+    </a>
+    <button type="button" data-stub aria-label="随机换一张车票"><Icon name="shuffle" size={20}/>换一张<span></span></button>
+  </section>}
+  <div class="railway">
+    <div class="rail-head"><span>选择出发年份</span><a href={'#year-'+first?.year} id="year-browse">浏览 {first?.year} 年的 {first?.items.length} 篇</a></div>
+    <div class="rails" role="group" aria-label="出发年份">
+     {groups.map(({year,items},i)=><button type="button" aria-pressed={i===0?'true':'false'} data-year={year} aria-label={year+' 年，'+items.length+' 篇文章'}><i></i>{year}</button>)}
     </div>
-  </section>
+  </div>
+ </section>
+ <section id="all-years" class="page archive-page">
+  <div class="journal-top"><div><p class="page-kicker">ARCHIVE</p><h2>所有年份</h2></div><a href="/search/" class="inline-link"><Icon name="search" size={18}/>搜索文章</a></div>
+  <div class="archive-content">
+   {groups.map(({year,items})=><section class="year-section" id={'year-'+year}>
+    <div class="year-heading"><h2 class="year-title">{year}</h2></div>
+    <ol class="posts-list">{items.map(post=>{
+      const score=scoreFor(post);
+      return <li class="posts-list-item">
+       <time class="posts-list-meta" datetime={post.data.pubDate.toISOString()}>{date(post.data.pubDate)}</time>
+       <a class="posts-list-name" href={getPostPath(post)}>{post.data.title}</a>
+       <button class="listen-row" type="button" data-play-story={post.id} aria-label={'试听'+score.song} title={'试听 '+score.song}><Icon name="disc" size={19}/></button>
+      </li>;
+    })}</ol>
+   </section>)}
+  </div>
+ </section>
 </BaseLayout>

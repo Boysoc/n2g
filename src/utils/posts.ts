@@ -58,9 +58,9 @@ export function getPostCardPresentation(post: PostEntry): PostCardPresentation {
 }
 
 export function formatPostDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('zh-CN', {
     day: '2-digit',
-    month: 'short',
+    month: '2-digit',
     timeZone: 'UTC',
     year: 'numeric',
   }).format(date);

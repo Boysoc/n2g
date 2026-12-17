@@ -5,7 +5,7 @@ interface Props {
 }
 
 const { currentPage, totalPages } = Astro.props;
-const pagePath = (page: number) => (page === 1 ? '/' : `/posts/${page}/`);
+const pagePath = (page: number) => (page === 1 ? '/#journal' : `/posts/${page}/`);
 ---
 
 {totalPages > 1 && (

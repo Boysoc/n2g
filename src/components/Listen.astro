@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import type {Score} from '../data/album';
+interface Props {score:Score}
+const {score}=Astro.props;
+---
+<button class="listen" type="button" data-play-story={score.slug}><Icon name="play" size={16}/><Icon name="pause" size={16}/><span>听配乐</span><i></i>{score.song}</button>

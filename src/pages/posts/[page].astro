@@ -27,7 +27,8 @@ const { posts, currentPage, totalPages } = Astro.props;
 
 <BaseLayout title={`内容 · 第 ${currentPage} 页 | ${SITE.title}`} description={`浏览 ${SITE.title} 的第 ${currentPage} 页文章。`} pageType="page2">
   <section aria-label={`文章列表，第 ${currentPage} 页`}>
-    <ul class="card-ul post-grid featured-post-grid">
+    <header class="journal-top"><div><p class="page-kicker">JOURNAL</p><h1>往日文章</h1></div><a class="archives-all" href="/archives/">全部归档</a></header>
+    <ul class="journal-list">
       {posts.map((post) => <PostCard post={post} />)}
     </ul>
     <Pagination currentPage={currentPage} totalPages={totalPages} />
