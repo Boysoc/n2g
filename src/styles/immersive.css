@@ -178,17 +178,22 @@ html:has(.scenery-only){overflow:hidden}
 .sky-copy{top:20%;pointer-events:none}
 .sky-copy .listen{pointer-events:auto}
 .sky-copy .brush{font-size:clamp(4.7rem,min(7.8vw,11svh),9rem)}
-.sky-web{position:absolute;left:44%;width:50%;top:18%;height:35%}
+.sky-web{position:absolute;left:44%;width:50%;top:11%;height:42%}
 .sky-web>svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible;fill:none;stroke:#ffdea6a3;stroke-width:1.25;stroke-dasharray:4 4;animation:current 18s linear infinite}
+.sky-web>svg polyline{opacity:.08;transition:opacity .5s ease}
+.sky-web>svg polyline.is-active{opacity:1;stroke-dasharray:none}
 @keyframes current{to{stroke-dashoffset:-144}}
-.starpoint{position:absolute;width:2.75rem;height:2.75rem;translate:-50% -50%;display:grid;place-items:center;isolation:isolate;color:#ffedc9}
-.starpoint i{filter:drop-shadow(0 0 .5rem #ffbd5b);animation:gleam 3.2s infinite alternate ease-in-out var(--phase)}
+.starpoint{position:absolute;width:2.75rem;height:2.75rem;translate:-50% -50%;top:var(--top-dim,12%);display:grid;place-items:center;isolation:isolate;color:#ffedc9;scale:.16;opacity:.55;pointer-events:none;transition:top .62s cubic-bezier(.22,.8,.24,1),scale .55s cubic-bezier(.22,.8,.24,1),opacity .45s ease}
+.starpoint.is-active{top:var(--top,45%);scale:1;opacity:1;pointer-events:auto}
+.starpoint i{filter:drop-shadow(0 0 .5rem #ffbd5b);animation:twinkle var(--dur,2.8s) ease-in-out var(--phase,0s) infinite}
 .starpoint i:before{content:"";position:absolute;inset:-.75rem;border-radius:100%;background:radial-gradient(#ffce8175,transparent 68%)}
-.starpoint span{position:absolute;left:50%;top:86%;transform:translateX(-50%);color:#fff5d9;text-shadow:0 1px 5px #000,0 0 9px #021026;white-space:nowrap;font-weight:500;font-size:.93rem;max-width:10rem;overflow:hidden;text-overflow:ellipsis}
+.starpoint span{position:absolute;left:50%;top:86%;transform:translateX(-50%);color:#fff5d9;text-shadow:0 1px 5px #000,0 0 9px #021026;white-space:nowrap;font-weight:500;font-size:.93rem;max-width:10rem;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.starpoint.is-active span{opacity:1}
 .starpoint:is(:hover,[aria-pressed=true]) i{color:#fff;scale:1.45;filter:drop-shadow(0 0 10px #ffbc40)}
 .starpoint[aria-pressed=true]::after{content:"";position:absolute;inset:.24rem;border-radius:100%;border:1px solid #ffdfae;box-shadow:0 0 15px #ffbd5f6b}
 .starpoint[aria-pressed=true] span{color:#ffdc9f}
-@keyframes gleam{from{opacity:.77;transform:rotate(-9deg) scale(.78)}to{opacity:1;transform:rotate(14deg) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.starpoint,.starpoint span,.sky-web>svg polyline{transition:none}.starpoint i{animation:none}}
+@keyframes twinkle{0%,100%{opacity:.4;transform:rotate(-11deg) scale(.72)}50%{opacity:1;transform:rotate(11deg) scale(1.16)}}
 .star-letter{position:absolute;left:var(--edge);bottom:11.5%;width:min(35rem,48%);padding:1.2rem 1.5rem;border-radius:.91rem;background:linear-gradient(112deg,#091d38f5,#0e2745c7);border:1px solid #ffefd64d;box-shadow:0 7px 50px #03152a66;backdrop-filter:blur(15px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.48rem 1rem}
 .star-person{gap:.94rem;min-width:0}
 .star-person>div{min-width:0}
@@ -199,6 +204,7 @@ html:has(.scenery-only){overflow:hidden}
 .mini-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff4dc}
 .star-letter p{grid-column:1;grid-row:2;margin:0;color:#fff1d6;font-size:.96rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
 .visit{grid-column:2;grid-row:1/3;padding:.66rem 1.17rem;gap:.45rem;font-size:.95rem}
+.star-letter[data-empty="true"]{display:none}
 .sky-turn{right:var(--edge);bottom:13%}
 .directory-find{border-bottom:1px solid var(--color-border);padding:.58rem 0;font-size:1.04rem;margin:1.3rem 0}
 .directory-find input{background:transparent;border:0;outline:0;color:inherit;flex:1;width:100%;min-width:0}
@@ -303,7 +309,7 @@ html:has(.scenery-only){overflow:hidden}
  .sky-copy p{font-size:.91rem}
  .sky-copy .listen{position:absolute;right:0;top:calc(50% - .9rem);font-size:.82rem;min-height:2.4rem}
  .sky-copy .listen :is(span,i){display:none}
- .sky-web{left:5%;width:90%;height:30%;top:32%}
+ .sky-web{left:5%;width:90%;height:38%;top:12%}
  .starpoint span{font-size:.8rem;max-width:6.1rem;text-shadow:0 1px 5px #000,0 0 9px #000,0 0 1px #000}
  .starpoint i .icon{width:19px;height:19px}
  .starpoint[aria-pressed=true]::after{inset:.37rem}
@@ -343,7 +349,7 @@ html:has(.scenery-only){overflow:hidden}
  .rails button{gap:.46rem}
  .star-letter{padding:.7rem 1rem;bottom:14%}
  .sky-turn{bottom:12%}
- .sky-web{top:17%;height:37%}
+ .sky-web{top:8%;height:40%}
  .is-immersive .mast:not(.scrolled) .mast-inner{height:4rem}
  .page-home .buttons{gap:0}
  .essay{min-height:26rem}

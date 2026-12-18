@@ -3,13 +3,19 @@ title: "足彩13149期本人推荐"
 description: "沙尔克04VS多特蒙德盖尔森基兴和多特蒙德都位于鲁尔区，沙尔"
 pubDate: 2013-10-26T18:12:35.000Z
 slug: "zucai13149qibenrentuijian"
+excerpt: "沙尔克04VS多特蒙德盖尔森基兴和多特蒙德都位于鲁尔区，沙尔克和多特蒙德的比赛被称为鲁尔区德比。因为在鲁尔区众多球队中杜伊斯堡门兴波鸿等球队沙尔克04和多特蒙德的成绩最突出，也由于两个城市很近，于是大"
 categories:
   - "生活"
 tags:
   - "随笔"
 featured: false
 draft: true
-excerpt: "沙尔克04VS多特蒙德盖尔森基兴和多特蒙德都位于鲁尔区，沙尔克和多特蒙德的比赛被称为鲁尔区德比。因为在鲁尔区众多球队中杜伊斯堡门兴波鸿等球队沙尔克04和多特蒙德的成绩最突出，也由于两个城市很近，于是大"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 沙尔克04 VS 多特蒙德

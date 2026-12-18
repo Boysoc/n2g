@@ -3,6 +3,7 @@ title: "其实，我很累."
 description: "其时，我很累了其实，一直没有人懂我。我习惯假装坚强，习惯了一"
 pubDate: 2012-08-04T01:08:47.000Z
 slug: "qishiwohenlei"
+excerpt: "其时，我很累了其实，一直没有人懂我。我习惯假装坚强，习惯了一个人面对所有我不知道自己到底想怎么样有时候我可以很开心的和每个人说话，可以很放肆的可是却没有人知道，那不过是伪装，很刻意的伪装我可以让自己很"
 categories:
   - "生活"
 tags:
@@ -10,7 +11,12 @@ tags:
   - "生活"
 featured: false
 draft: true
-excerpt: "其时，我很累了其实，一直没有人懂我。我习惯假装坚强，习惯了一个人面对所有我不知道自己到底想怎么样有时候我可以很开心的和每个人说话，可以很放肆的可是却没有人知道，那不过是伪装，很刻意的伪装我可以让自己很"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 <a href="/images/posts/old-typecho/2012/08/10037742.jpg">![](/images/posts/old-typecho/2012/08/10037742.jpg)</a>其时，我很累了­

@@ -96,40 +96,62 @@ function room(){
 }
 function stars(){
  const buttons=many('[data-friend]');if(!buttons.length)return;
- const panel=q('.star-letter'),sky=q('.sky-web'),line=sky.querySelector('polyline')!;
- const size=8;let selected=0;
- const positions=[
- [[9,43],[25,14],[42,36],[63,9],[85,32],[74,67],[48,82],[22,75]],
- [[10,18],[16,61],[40,81],[37,35],[56,13],[73,39],[87,79],[61,73]],
- [[8,46],[26,18],[41,55],[59,23],[84,10],[86,57],[65,82],[24,85]]
- ];
- function select(i:number,initial=false){
-  const page=Math.floor(i/size),pos=positions[page%3];
-  const change=initial||page!==Math.floor(selected/size);
-  selected=i;
-  const btn=buttons[i];const d=btn.dataset;
-  buttons.forEach((b,j)=>{
-    b.hidden=Math.floor(j/size)!==page;
-    if(!b.hidden){
-      b.style.left=pos[j%size][0]+'%';b.style.top=pos[j%size][1]+'%';
-      b.setAttribute('aria-pressed',String(i===j));
-    }
+ const panel=q('.star-letter'),sky=q('.sky-web'),lines=many('polyline',sky);
+ const patterns=JSON.parse(sky.dataset.constellations||'[]') as number[][][];
+ const size=8,groups=Math.max(1,Math.ceil(buttons.length/size));
+ let active=0,selected=-1;
+ function layout(){
+  buttons.forEach((b,i)=>{
+   const group=Math.floor(i/size),point=patterns[group%patterns.length][i%size];
+   b.style.left=point[0]+'%';
+   b.style.setProperty('--top',point[1]+'%');
+   b.style.setProperty('--top-dim',(point[1]*.48+2)+'%');
+   b.style.setProperty('--phase','-'+(i%size*.53).toFixed(2)+'s');
+   b.style.setProperty('--dur',(2.1+(i%5)*.42).toFixed(2)+'s');
+   b.classList.toggle('is-active',group===active);
+   b.tabIndex=group===active?0:-1;
+   b.setAttribute('aria-pressed',String(i===selected));
   });
-  line.setAttribute('points',pos.slice(0,Math.min(size,buttons.length-page*size)).map(p=>p.join(',')).join(' '));
-  if(change&&!initial)flash(sky,[{opacity:.06,transform:'scale(.87) rotate(-3deg)'},{opacity:1,transform:'scale(1)'}],660);
+  lines.forEach((line,g)=>line.classList.toggle('is-active',g===active));
+ }
+ function hideCard(){
+  panel.dataset.empty='true';panel.hidden=true;
+ }
+ function light(group:number){
+  active=group;selected=-1;
+  layout();hideCard();
+  flash(sky,[{opacity:.06,transform:'scale(.87) rotate(-3deg)'},{opacity:1,transform:'scale(1)'}],660);
+ }
+ function select(i:number){
+  const group=Math.floor(i/size),change=group!==active;
+  active=group;selected=i;
+  layout();
+  if(change)flash(sky,[{opacity:.06,transform:'scale(.87) rotate(-3deg)'},{opacity:1,transform:'scale(1)'}],660);
+  const btn=buttons[i];const d=btn.dataset;
   const badge=q('.mini-portrait',panel);
   badge.textContent=d.mark!;
   if(d.logo){const img=new Image();img.alt='';img.src=d.logo;img.onerror=()=>img.remove();badge.appendChild(img);}
   q('strong',panel).textContent=q('span',btn).textContent;
   q('small',panel).textContent=d.domain!;
   q('p',panel).textContent=d.info!;
-  q<HTMLAnchorElement>('a',panel).href=d.address!;
-  if(!initial)flash(panel,[{opacity:.52,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],490);
+  const link=q<HTMLAnchorElement>('a',panel);
+  link.href=d.address!;link.target='_blank';link.rel='noopener noreferrer';
+  panel.dataset.empty='false';panel.hidden=false;
+  flash(panel,[{opacity:.52,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],490);
  }
  buttons.forEach((b,i)=>b.onclick=()=>select(i));
- q('[data-newsky]').onclick=()=>select((Math.floor(selected/size)+1)*size% (Math.ceil(buttons.length/size)*size));
- q('[data-lucky]').onclick=()=>select((selected+1+Math.floor(Math.random()*(buttons.length-1)))%buttons.length);
- select(0,true);
+ q('[data-newsky]').onclick=()=>{
+  if(groups<2){light(0);return;}
+  let next=active;
+  while(next===active)next=Math.floor(Math.random()*groups);
+  light(next);
+ };
+ q('[data-lucky]').onclick=()=>{
+  const group=active<0?Math.floor(Math.random()*groups):active;
+  const count=Math.min(size,buttons.length-group*size);
+  select(group*size+Math.floor(Math.random()*count));
+ };
+ layout();hideCard();
  const input=q<HTMLInputElement>('.directory-find input'),status=q('.friends-total span');
  const original=status.textContent;
  const more=q<HTMLDetailsElement>('.friends-more');

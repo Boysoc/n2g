@@ -3,6 +3,7 @@ title: "曾小贤你怎么可以这么贱？"
 description: "nbspnbspnbspnbsp听众朋友们大家好，欢迎收听你"
 pubDate: 2012-11-03T03:05:51.000Z
 slug: "cengxiaoxiannizenmekeyizhemejian"
+excerpt: "nbspnbspnbspnbsp听众朋友们大家好，欢迎收听你的月亮我的心。好男人就是我，我就是曾小贤。先来一句经典台词。nbspnbsp完美的人生，是有一个曾小贤那样的男朋友，和一个吕子乔一样的哥们儿"
 categories:
   - "生活"
 tags:
@@ -10,7 +11,12 @@ tags:
   - "生活"
 featured: false
 draft: true
-excerpt: "nbspnbspnbspnbsp听众朋友们大家好，欢迎收听你的月亮我的心。好男人就是我，我就是曾小贤。先来一句经典台词。nbspnbsp完美的人生，是有一个曾小贤那样的男朋友，和一个吕子乔一样的哥们儿"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 ![贱星曾小贤](/images/posts/old-typecho/2012/11/1559227447.jpg)&nbsp; &nbsp; <br />

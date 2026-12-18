@@ -3,6 +3,7 @@ title: "未完待续"
 description: "是时候结束了，是时候开始了...过了太久太久，我都没有来过这"
 pubDate: 2016-08-02T01:22:00.000Z
 slug: "weiwandaixu"
+excerpt: "是时候结束了，是时候开始了...过了太久太久，我都没有来过这里，这期间有太多的要写，太多的留不住，太多的怀念，太多的担忧，太多的思绪都应该属于在这里，属于只有陌生访客都不一定记住的页面上，然而当我真的"
 categories:
   - "生活"
 tags:
@@ -11,7 +12,12 @@ tags:
   - "生活"
 featured: false
 draft: true
-excerpt: "是时候结束了，是时候开始了...过了太久太久，我都没有来过这里，这期间有太多的要写，太多的留不住，太多的怀念，太多的担忧，太多的思绪都应该属于在这里，属于只有陌生访客都不一定记住的页面上，然而当我真的"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 是时候结束了，是时候开始了...

@@ -3,13 +3,19 @@ title: "转眼之间，恍如隔世"
 description: "转眼之间，恍如隔世！被世事所缠绕，找不回自己的方向，沉迷于幻"
 pubDate: 2011-09-11T06:56:00.000Z
 slug: "zhuanyanzhijianhuangrugeshi"
+excerpt: "转眼之间，恍如隔世！被世事所缠绕，找不回自己的方向，沉迷于幻象，把自己丢在漆黑的旷野郊外。心里到底想要的是怎么，想要的在哪里。日复一日，等待明天。可是明天依然和今天一样，依然！在Colins的博友里面"
 categories:
   - "技术"
 tags:
   - "随笔"
 featured: false
 draft: true
-excerpt: "转眼之间，恍如隔世！被世事所缠绕，找不回自己的方向，沉迷于幻象，把自己丢在漆黑的旷野郊外。心里到底想要的是怎么，想要的在哪里。日复一日，等待明天。可是明天依然和今天一样，依然！在Colins的博友里面"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 ![转眼之间，恍如隔世！](/images/posts/old-typecho/2011/09/tj-350810.jpg)

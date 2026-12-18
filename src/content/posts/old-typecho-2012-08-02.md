@@ -3,13 +3,19 @@ title: "我是一只孤独的猫"
 description: "captionidattachment77alignalig"
 pubDate: 2012-08-02T01:59:42.000Z
 slug: "woshiyizhigududemao"
+excerpt: "captionidattachment77alignaligncenterwidth600我是一只猫，一只孤独的猫，最好的伴侣就是自己的影子captionnbsp我是一只猫，一只孤独的猫，最好的伴侣就"
 categories:
   - "生活"
 tags:
   - "随笔"
 featured: false
 draft: true
-excerpt: "captionidattachment77alignaligncenterwidth600我是一只猫，一只孤独的猫，最好的伴侣就是自己的影子captionnbsp我是一只猫，一只孤独的猫，最好的伴侣就"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 [caption id="attachment_77" align="aligncenter" width="600"]![](/images/posts/old-typecho/2012/08/589408601249403153.jpg) 我是一只猫，一只孤独的猫，最好的伴侣就是自己的影子[/caption]

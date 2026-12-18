@@ -3,13 +3,19 @@ title: "最近比较忙"
 description: "我觉得最近比较忙，忙于工作，忙于娱乐...自我检讨一下吧，这"
 pubDate: 2013-11-15T01:57:32.000Z
 slug: "zuijinbijiaomang"
+excerpt: "我觉得最近比较忙，忙于工作，忙于娱乐...自我检讨一下吧，这个月的任务遥遥无期，旺季来了，不要输的太惨就行。售后这一块，真的有点难了。心中最近惦记的事情有荣荣的婚礼，商家的账务，每天的任务，12月的见"
 categories:
   - "生活"
 tags:
   - "随笔"
 featured: false
 draft: true
-excerpt: "我觉得最近比较忙，忙于工作，忙于娱乐...自我检讨一下吧，这个月的任务遥遥无期，旺季来了，不要输的太惨就行。售后这一块，真的有点难了。心中最近惦记的事情有荣荣的婚礼，商家的账务，每天的任务，12月的见"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 我觉得最近比较忙，忙于工作，忙于娱乐...

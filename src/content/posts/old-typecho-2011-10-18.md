@@ -3,6 +3,7 @@ title: "送给那些渐行渐远的老朋友"
 description: "偶然间想起老朋友，就习惯性的打开空间，然而上面显示抱歉，该空"
 pubDate: 2011-10-18T16:14:49.000Z
 slug: "songgeinaxiejianxingjianyuandelaopengyou"
+excerpt: "偶然间想起老朋友，就习惯性的打开空间，然而上面显示抱歉，该空间仅对主人指定的人开放我顿时愣了！随后，却又淡然了。nbsp有些人，总是会慢慢的淡出你的世界，慢慢的在你的记忆里模糊nbsp因为时间，因为距"
 categories:
   - "生活"
 tags:
@@ -11,7 +12,12 @@ tags:
   - "生活"
 featured: false
 draft: true
-excerpt: "偶然间想起老朋友，就习惯性的打开空间，然而上面显示抱歉，该空间仅对主人指定的人开放我顿时愣了！随后，却又淡然了。nbsp有些人，总是会慢慢的淡出你的世界，慢慢的在你的记忆里模糊nbsp因为时间，因为距"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 <a href="/images/posts/old-typecho/2012/08/1.jpg">![](/images/posts/old-typecho/2012/08/1.jpg)</a>

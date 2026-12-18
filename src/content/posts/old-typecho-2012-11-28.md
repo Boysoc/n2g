@@ -3,13 +3,19 @@ title: "红单真的就那么难吗？"
 description: "这都不知道是第几张单了，每次都是错1场，这丢了多少钱？竞猜和"
 pubDate: 2012-11-28T23:28:46.000Z
 slug: "hongdanzhendejiunamenanma"
+excerpt: "这都不知道是第几张单了，每次都是错1场，这丢了多少钱？竞猜和北单每次至少50倍，帮我算算吧。这该死的菠菜公司,难道红单真的就那么难吗？现在已经连2串1都看不准了。越看越糊涂，连排名第一和排名最末的球队"
 categories:
   - "生活"
 tags:
   - "记录"
 featured: false
 draft: true
-excerpt: "这都不知道是第几张单了，每次都是错1场，这丢了多少钱？竞猜和北单每次至少50倍，帮我算算吧。这该死的菠菜公司,难道红单真的就那么难吗？现在已经连2串1都看不准了。越看越糊涂，连排名第一和排名最末的球队"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 这都不知道是第几张单了，每次都是错1场，这丢了多少钱？ 竞猜和北单每次至少50倍，帮我算算吧。这该死的菠菜公司,难道红单真的就那么难吗？ 现在已经连2串1都看不准了。越看越糊涂，连排名第一和排名最末的球队之间的较量也不敢单选了。<br />

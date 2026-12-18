@@ -3,13 +3,19 @@ title: "意大利VS哥斯达黎加 比赛投注解析"
 description: "本场关注意大利初盘让球半高水连续降盘至让一球高水，讨论是否是"
 pubDate: 2014-06-20T17:07:15.000Z
 slug: "yidalivsgesidalijia_bisaitouzhujiexi"
+excerpt: "本场关注意大利初盘让球半高水连续降盘至让一球高水，讨论是否是哥斯达黎加爆冷前奏。结论在最后今夜意大利与哥斯达黎加的对战，将决定小组第一归属，历史对战方面，要回到20年前意大利友谊赛10小胜哥斯达黎加。"
 categories:
   - "生活"
 tags:
   - "随笔"
 featured: false
 draft: true
-excerpt: "本场关注意大利初盘让球半高水连续降盘至让一球高水，讨论是否是哥斯达黎加爆冷前奏。结论在最后今夜意大利与哥斯达黎加的对战，将决定小组第一归属，历史对战方面，要回到20年前意大利友谊赛10小胜哥斯达黎加。"
+
+# cardImage: "../../assets/posts/optimized/your-card.webp"
+# cardImageAlt: "首页卡片封面说明"
+
+# heroImage: "../../assets/posts/optimized/your-hero.webp"
+# heroImageAlt: "文章顶部大图说明"
 ---
 
 本场关注：意大利初盘让球半高水连续降盘至让一球高水，讨论是否是哥斯达黎加爆冷前奏。（结论在最后）
