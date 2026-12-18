@@ -1,0 +1,27 @@
+---
+import Waline from './Waline.astro';
+import Icon from './Icon.astro';
+import {SITE} from '../data/site';
+// Use the original public URL as the discussion title, including in local previews.
+// The legacy Ideas category is already associated with this repo's giscus install.
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const external = 'https://github.com/Boysoc/n2g/discussions?discussions_q='+encodeURIComponent('in:title "'+canonical+'"');
+const contact = 'mailto:'+SITE.email+'?subject='+encodeURIComponent('读后留言 · '+canonical);
+const server=import.meta.env.PUBLIC_WALINE_SERVER?.trim();
+if(server&&!/^https:\/\/[^/]/.test(server))throw new Error('PUBLIC_WALINE_SERVER 请填写完整的 HTTPS 地址');
+---
+{server?<Waline/>:
+  <section class="comment mailbox" id="comments" aria-labelledby="comments-title" data-canonical={canonical}>
+    <header><h2 id="comments-title">字里行间</h2><span>评论</span><i></i><Icon name="mail" size={23}/></header>
+    <div class="correspondence">
+      <p>留言会公开显示在 GitHub 上。想私下聊，可以<a href={contact}>给我写封信</a>。</p>
+      <a target="_blank" rel="noopener noreferrer" href={external}>在 GitHub 查看 ↗</a>
+    </div>
+    <div class="discussion-mount"></div>
+    <div class="discussion-notice" role="status"><span>正在打开评论区…</span><button data-retry hidden type="button">重新加载</button></div>
+    <noscript>开启 JavaScript 即可阅读评论，或直接在 GitHub 查看。</noscript>
+  </section>
+}
+<script>
+  import '../scripts/letters';
+</script>
