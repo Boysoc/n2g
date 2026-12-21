@@ -23,6 +23,8 @@ const themes:Record<string,[Scene,string,string?]> = {
   '2034cup-kilian':['ball','十一岁的逆风'],
   worldcup:['grass','放学后的球场'],
   riverside:['river','嘉陵江晚风'],
+  'ai-football-pals':['stadium','看台上的晚风','glow'],
+  'npm-ci-lockfile-postmortem':['desktop','清晨六点','dust'],
   'fortune-telling':['code','命运的随机数','meteor'],
   stars:['dream','没有流星的夜晚'],
   youtongxiaole:['cinema','天亮前的街角'],
@@ -63,6 +65,8 @@ const themes:Record<string,[Scene,string,string?]> = {
 };
 // Secondary paintings let articles share a musical style without sharing a cover.
 const editions:Record<string,string>={
+ 'ai-football-pals':'football-pals',
+ 'npm-ci-lockfile-postmortem':'bedside',
  'changning-earthquake-warning':'alert','2034cup-kilian':'kid',zucailumanmanbijibunengwang:'boots',
  shiwangdebisaishangxindecaimin:'aftergame','2011-01-29':'diary',naxiechunzhendewangshi:'memory',
  '2012-08-03':'college','2025-05-30':'crossing','investment-ten-years':'tree','pjblog-2007-03-04':'gale',
@@ -131,8 +135,8 @@ export function identify(slug:string, scene:Scene, name:string, title:string,pat
   const custom=override||(slug==='model-y-dream-car'&&!data?.scene?modelY.src:'');
   const art=custom||'/river/art/'+paint+'.webp';
   const thumb=custom||'/river/art/'+paint+'-small.webp';
-  const hue=custom||original||!post?0:(seed%25)-12;
-  const portrait=!custom&&['river','stars','grass'].includes(paint)?'/river/art/'+paint+'-portrait.webp':'';
+  const portrait=!custom&&['river','stars','grass','football-pals','bedside'].includes(paint)?'/river/art/'+paint+'-portrait.webp':'';
+  const hue=custom||original||portrait||!post?0:(seed%25)-12;
   return {slug,scene,gesture,featured:data?.featured??false,sceneName:scenes[scene][2],song:data?.trackName||name,title,path,effect,voice,hash,seed,bpm,generated,audio,art,thumb,hue,portrait,
     date:data?.pubDate.toISOString().slice(0,10).replaceAll('-','.')||'',
     category:data?.categories[0]||'随笔',quote:post?cleanExcerpt(data?.description||data?.excerpt||post.body||'',61):'',

@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31.5" fill="#101d33"/><circle cx="32" cy="32" r="26" fill="none" stroke="#384257"/><circle cx="32" cy="32" r="20" fill="none" stroke="#425269"/><circle cx="32" cy="32" r="13" fill="#f69f70"/><path fill="#fff9e1" d="M32 17Q34 30 47 32Q34 34 32 47Q30 34 17 32Q30 30 32 17"/><circle cx="32" cy="32" r="3" fill="#142138"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Xio’s</title>
+  <linearGradient id="sky" x2="0.85" y2="1">
+    <stop stop-color="#275789"/>
+    <stop offset="1" stop-color="#0b1938"/>
+  </linearGradient>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#sky)"/>
+  <path fill="#fff9ea" d="M12 17Q23 10 29 25L32 31L40 22L45 27L36 37Q42 48 53 45Q45 59 31 44L21 54H9L26 37L20 25Q17 19 12 17Z"/>
+  <path fill="#ffbb57" d="M47 4Q49 14 59 16Q49 18 47 28Q45 18 35 16Q45 14 47 4Z"/>
+</svg>

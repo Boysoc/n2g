@@ -399,14 +399,6 @@ html.lightbox-open {
   overflow: hidden;
 }
 
-html:has(.image-lightbox) .layout {
-  transition: filter 160ms ease-out;
-}
-
-html.lightbox-open .layout {
-  filter: blur(12px) saturate(88%);
-}
-
 .image-lightbox[hidden] {
   display: none;
 }
@@ -426,6 +418,7 @@ html.lightbox-open .layout {
   position: absolute;
   inset: 0;
   background: rgb(243 244 246 / 44%);
+  backdrop-filter: blur(12px) saturate(88%);
   opacity: 0;
   transition:
     opacity 160ms ease-out,
@@ -558,7 +551,7 @@ html.lightbox-open .layout {
 
 @media (max-width: 719px) {
   .image-lightbox__stage {
-    inset: 4.5rem 1rem 5.5rem;
+    inset: 4rem .5rem 6rem;
   }
 
   .image-lightbox__control {
@@ -567,23 +560,30 @@ html.lightbox-open .layout {
     font-size: 1.95rem;
   }
 
-  .image-lightbox__previous {
-    left: 0.55rem;
+  .image-lightbox__previous,
+  .image-lightbox__next {
+    top: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
-  .image-lightbox__next,
-  .image-lightbox__close {
-    right: 0.55rem;
+  .image-lightbox.is-open :is(.image-lightbox__previous, .image-lightbox__next) {
+    transform: none;
   }
+
+  .image-lightbox__previous { left: .75rem; }
+  .image-lightbox__next { right: .75rem; }
 
   .image-lightbox__close {
     top: 0.55rem;
+    right: 0.55rem;
   }
 
   .image-lightbox__status {
-    right: 1rem;
-    bottom: 1.1rem;
-    left: 1rem;
+    inset-inline: 4rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: grid;
+    min-height: 2.8rem;
+    align-items: center;
   }
 }
 
@@ -599,6 +599,65 @@ html.lightbox-open .layout {
   height: auto;
   min-height: 0;
   object-fit: contain;
+}
+
+/* Equally tall screenshots get widths proportional to their original aspect ratios. */
+.photo-gallery--plates {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  margin: 1.8rem auto;
+}
+
+.photo-gallery--compact {
+  max-width: 37rem;
+}
+
+.photo-gallery--plates figure {
+  flex: calc(var(--ratio, 1)) 1 0%;
+  min-width: 0;
+  margin: 0;
+}
+
+.post-content .photo-gallery--plates figure > p {
+  margin: 0;
+}
+
+.photo-gallery--plates .photo-gallery__trigger {
+  display: block;
+  height: auto;
+}
+
+.post-content .photo-gallery--plates img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: .45rem;
+  outline: 1px solid color-mix(in srgb, var(--color-heading) 10%, transparent);
+  outline-offset: -1px;
+}
+
+.photo-gallery--plates figcaption {
+  margin-top: .65rem;
+  color: var(--color-muted);
+  font: .82rem/1.6 var(--font-ui);
+  letter-spacing: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+  .photo-gallery--plates:not(.photo-gallery--compact) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.4rem;
+  }
+
+  .photo-gallery--plates:not(.photo-gallery--compact) figure {
+    flex: none;
+  }
 }
 
 .post-content table {

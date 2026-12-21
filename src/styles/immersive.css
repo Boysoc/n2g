@@ -381,7 +381,15 @@ html:has(.scenery-only){overflow:hidden}
 }
 @media(max-aspect-ratio:4/5){
  .essay [data-art=river] .land-image,.essay [data-art=grass] .land-image,.essay [data-art=stars] .land-image{object-position:60% 65%}
+ /* Keep the title in the open sky above the pitch. */
+ .essay[data-track="npm-ci-lockfile-postmortem"] .cover-word{top:5.5rem;bottom:auto}
+ .essay[data-track="npm-ci-lockfile-postmortem"] .land-image{object-position:50% 55%}
+ .essay[data-track="npm-ci-lockfile-postmortem"] .mist{background:linear-gradient(#03112ba6,transparent 55%,#03112b66)}
+ .essay[data-track="ai-football-pals"] .cover-word{top:max(6rem,16%);bottom:auto}
+ .essay[data-track="ai-football-pals"] .land-image{object-position:50% 60%}
+ .essay[data-track="ai-football-pals"] .mist{background:linear-gradient(#03112b59,transparent 55%,#03112b0d 80%,#03112b99)}
 }
+.essay[data-track="npm-ci-lockfile-postmortem"] .cover-word h1{max-width:6.2em}
 @media(min-width:711px) and (max-aspect-ratio:4/5){
  body.is-immersive:not(.page-home) #turntable.mini{left:auto;right:1.25rem}
  body.is-immersive:not(.page-home) #turntable #sleeve{left:auto;right:0}

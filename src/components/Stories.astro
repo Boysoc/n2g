@@ -9,6 +9,7 @@ const classic=records.map(r=>tracks.findIndex(t=>t.slug===r.slug)).filter(i=>i>=
 const panes=Array.from(new Set([...latest,...classic]));
 const shelves=classic.length&&classic.join()!==latest.join()?[latest,classic]:[latest];
 const lines:Record<string,string[]>={
+ 'npm-ci-lockfile-postmortem':['躺在床上，','把博客更新了'],
  'changning-earthquake-warning':['虚惊一场的','7.7级地震'],
  'unplanned-birthday':['我原本没打算','过这个生日']
 };
