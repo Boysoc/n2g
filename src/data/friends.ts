@@ -193,7 +193,7 @@ export const links: Link[] = [
   },
   {
     name: "LiMhy'Blog",
-    href: "https://i.lilog.cn",
+    href: "https://lilog.cn/links",
     logo: "https://omg.46vip.top/2026/06/omg0611lt.webp",
     cachedLogo: "/images/friends/lilog.webp",
     description: "记录小生活小美好",
@@ -304,6 +304,14 @@ export const links: Link[] = [
     description: "一个记录生活的小空间",
     verified: true,
     feed: "https://www.liyaqi.com/rss.xml"
+  },
+  {
+    name: "述尔",
+    href: "https://are.ink/",
+    logo: "https://cdn.jsdelivr.net/gh/Tespera/Assets@main/images/avatar.png",
+    description: "一个产品经理的碎碎念｜记录 AI 时代的思考与心得",
+    github: "https://github.com/Tespera",
+    feed: "https://are.ink/feed.xml"
   },
   {
     name: "十年之约",
